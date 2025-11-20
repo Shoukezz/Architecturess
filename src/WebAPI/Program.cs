@@ -156,12 +156,11 @@ app.UseSwaggerUI();
 app.UseAuthorization();
 app.MapControllers();
 
-// Логування старту додатку за допомогою Singleton сервісу
 var logger = app.Services.GetRequiredService<ICustomLogger>();
-logger.Log("🚀 Додаток Library Management запущено успішно!");
-logger.Log($"📚 Використовується In-Memory Database");
-logger.Log($"🔧 DI контейнер налаштовано: Singleton, Scoped, Transient");
-logger.Log("✅ FluentValidation: Увімкнено автоматичну валідацію для всіх DTO");
-logger.Log("✅ Memcached: Увімкнено розподілене кешування для оптимізації запитів");
+logger.Log("Додаток Library Management запущено успішно");
+logger.Log($"Використовується In-Memory Database");
+logger.Log($"DI контейнер налаштовано: Singleton, Scoped, Transient");
+logger.Log("FluentValidation: Увімкнено автоматичну валідацію для всіх DTO");
+logger.Log("Memcached: Увімкнено розподілене кешування для оптимізації запитів");
 
 app.Run();

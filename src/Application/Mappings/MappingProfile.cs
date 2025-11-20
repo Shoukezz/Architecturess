@@ -188,9 +188,6 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.DaysOverdue,
                 opt => opt.MapFrom(src => src.DaysOverdue()));
 
-        // CreateLoanDto -> Loan
-        // ВАЖЛИВО: Loan має складну бізнес-логіку, краще створювати через Domain Service
-        // Тут лише базовий маппінг для довідки
         CreateMap<CreateLoanDto, Loan>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.BookId, opt => opt.MapFrom(src => src.BookId))
